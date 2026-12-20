@@ -2,47 +2,42 @@ import Image from "next/image";
 import Link from "next/link";
 import { footerNav, mailto, routes, site } from "@/lib/site";
 
-function FooterColumn({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
-  return (
-    <nav aria-label={title}>
-      <h2 className="eyebrow font-sans text-gold">{title}</h2>
-      <ul className="mt-4 flex flex-col gap-1">
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} className="inline-flex min-h-9 items-center text-[0.9375rem] text-ivory/80 transition-colors duration-[var(--dur-fast)] hover:text-ivory">
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
 export function SiteFooter() {
   return (
-    <footer className="on-dark bg-forest text-ivory">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.6fr_1fr_1fr] md:gap-10">
+    <footer className="border-t border-line bg-soft">
+      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr] md:items-start">
         <div className="max-w-sm">
-          <Link href={routes.home} className="inline-flex items-center gap-3 rounded-sm">
-            <Image src="/favicon.png" alt="" width={44} height={44} className="size-11 rounded-xl" />
-            <span className="font-display text-2xl font-semibold tracking-tight">{site.name}</span>
+          <Link href={routes.home} className="inline-flex items-center gap-2.5">
+            <Image src="/favicon.png" alt="" width={36} height={36} className="size-9 rounded-[10px]" />
+            <span className="font-display text-xl font-bold tracking-tight text-ink">{site.name}</span>
           </Link>
-          <p className="mt-5 text-[0.9375rem] leading-relaxed text-ivory/70">{site.shortDescription}</p>
-          <p className="mt-5 text-[0.9375rem] text-ivory/70">
+          <p className="mt-4 text-[0.9375rem] text-muted">{site.shortDescription}</p>
+          <p className="mt-4 text-[0.9375rem] text-muted">
             Support:{" "}
-            <a href={mailto()} className="break-all text-ivory underline decoration-gold/60 underline-offset-4 hover:decoration-gold">
+            <a href={mailto(`${site.name} support`)} className="font-medium break-all text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
               {site.supportEmail}
             </a>
           </p>
         </div>
-        <FooterColumn title="The game" links={footerNav.game} />
-        <FooterColumn title="Support & legal" links={footerNav.support} />
+        <nav aria-label="Footer">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">
+            {footerNav.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-muted transition-colors hover:text-ink">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-      <div className="border-t border-ivory/10">
-        <p className="wrap py-6 text-sm text-ivory/60">
-          © {site.copyrightYear} {site.name}. All rights reserved.
-        </p>
+      <div className="border-t border-line">
+        <div className="wrap flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {site.copyrightYear} {site.name}. All rights reserved.
+          </p>
+          <p>Play money only. No real-money betting, no prizes.</p>
+        </div>
       </div>
     </footer>
   );

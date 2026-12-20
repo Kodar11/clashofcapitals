@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Page not found", robots: { index: fa
 export default function NotFound() {
   return (
     <section className="wrap flex flex-col items-center py-28 text-center sm:py-36">
-      <p className="eyebrow mb-4 text-gold-deep">Error 404</p>
+      <p className="eyebrow mb-4">Error 404</p>
       <h1 className="text-[clamp(2.25rem,6vw,4rem)] text-ink">You’ve landed off the board.</h1>
       <p className="mt-5 max-w-md text-lg text-muted">This square doesn’t exist. Head back to Start and roll again.</p>
       <ButtonLink href={routes.home} className="mt-9">

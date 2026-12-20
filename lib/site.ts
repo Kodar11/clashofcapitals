@@ -1,23 +1,19 @@
 /**
- * Central site configuration: brand, contact, external URLs and navigation.
+ * Central site configuration: brand, contact, store links, prices and navigation.
  * Everything that changes at launch lives here or in the environment (.env.example).
  */
 
 const PLAY_STORE_PREFIX = "https://play.google.com/store/apps/details";
 
-/**
- * The official Google Play listing. Set NEXT_PUBLIC_PLAY_STORE_URL once the app is published.
- * Until then this is null and every download CTA shows a "coming soon" state instead of a link.
- */
-function resolvePlayStoreUrl(): string | null {
+/** The official Google Play listing. NEXT_PUBLIC_PLAY_STORE_URL can replace it, for example to add campaign tracking. */
+function resolvePlayStoreUrl(): string {
   const value = process.env.NEXT_PUBLIC_PLAY_STORE_URL?.trim();
-  return value && value.startsWith(PLAY_STORE_PREFIX) ? value : null;
+  return value && value.startsWith(PLAY_STORE_PREFIX) ? value : `${PLAY_STORE_PREFIX}?id=com.clashofcapitals.app`;
 }
 
 /**
- * The production origin, used for canonical URLs, Open Graph, robots and the sitemap (server only).
- * Set NEXT_PUBLIC_SITE_URL to the real domain before launch. On Vercel it falls back to the
- * project's production domain; locally to localhost.
+ * The production origin, used for canonical URLs, Open Graph, robots and the sitemap.
+ * Set NEXT_PUBLIC_SITE_URL before launch. On Vercel it falls back to the production domain.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -36,18 +32,21 @@ function resolveIndexable(): boolean {
 
 export const site = {
   name: "Clash of Capitals",
-  tagline: "Build Your Empire, Play Together",
+  title: "Clash of Capitals — Build an empire before dinner gets cold.",
   description:
-    "Roll the dice, own properties, trade with friends, and compete in Clash of Capitals, a multiplayer property-trading board game.",
-  shortDescription:
-    "A multiplayer property-trading board game set across Indian cities. Roll, buy, build, trade and outplay your friends.",
+    "A property-trading board game set in Indian cities, for 2–8 friends on their phones. Roll, buy cities, trade, win auctions and finish richer than your friends. Free to play.",
+  shortDescription: "The property-trading board game for friend groups, set in Indian cities. 2–8 players, on your phones.",
   supportEmail: "tanmaychavan13@gmail.com",
   url: resolveSiteUrl(),
   indexable: resolveIndexable(),
   playStoreUrl: resolvePlayStoreUrl(),
+  androidPackage: "com.clashofcapitals.app",
   copyrightYear: 2026,
-  /** Shown on the legal pages. Update whenever a policy changes. */
-  legalEffectiveDate: "11 October 2026",
+  /**
+   * Shown at the top of Privacy, Terms and Delete Account. Must be the same day as the app's CURRENT_TERMS_VERSION
+   * (src/constants/legal.ts) and public.current_terms_version() on its server: 2026-12-20.
+   */
+  legalEffectiveDate: "20 December 2026",
 } as const;
 
 export function mailto(subject?: string, body?: string): string {
@@ -55,39 +54,50 @@ export function mailto(subject?: string, body?: string): string {
   return `mailto:${site.supportEmail}${params.length ? `?${params.join("&")}` : ""}`;
 }
 
+/** Where players manage (and cancel) a subscription. Add the App Store's page when the iPhone version launches. */
+export const subscriptionLinks = {
+  googlePlay: "https://play.google.com/store/account/subscriptions",
+} as const;
+
+/** Clash of Capitals Pro. One Pro, three ways to pay. Yearly is shown first. */
+export const proPlans = [
+  { id: "yearly", name: "Yearly", inr: "₹499", usd: "$14.99", per: "/ year", note: "7-day free trial", badge: "Best value · Save 58%" },
+  { id: "monthly", name: "Monthly", inr: "₹99", usd: "$2.99", per: "/ month", note: "Cancel any time", badge: null },
+  { id: "lifetime", name: "Lifetime", inr: "₹1,499", usd: "$39.99", per: "once", note: "One-time payment", badge: null },
+] as const;
+
 export const routes = {
   home: "/",
-  howToPlay: "/#how-to-play",
+  howItWorks: "/#how-it-works",
+  howToPlay: "/how-to-play",
   modes: "/#modes",
-  features: "/#features",
-  get: "/#get",
+  pricing: "/#pricing",
+  faq: "/#faq",
+  download: "/#download",
   about: "/about",
   privacy: "/privacy",
   terms: "/terms",
   deleteAccount: "/delete-account",
+  communityGuidelines: "/community-guidelines",
   contact: "/contact",
 } as const;
 
 export const headerNav = [
-  { label: "How to Play", href: routes.howToPlay },
-  { label: "Game Modes", href: routes.modes },
-  { label: "About", href: routes.about },
+  { label: "How to play", href: routes.howToPlay },
+  { label: "Modes", href: routes.modes },
+  { label: "Pricing", href: routes.pricing },
+  { label: "FAQ", href: routes.faq },
 ] as const;
 
-export const footerNav = {
-  game: [
-    { label: "How to Play", href: routes.howToPlay },
-    { label: "Game Modes", href: routes.modes },
-    { label: "Features", href: routes.features },
-    { label: "About", href: routes.about },
-  ],
-  support: [
-    { label: "Contact & Support", href: routes.contact },
-    { label: "Privacy Policy", href: routes.privacy },
-    { label: "Terms & Conditions", href: routes.terms },
-    { label: "Delete Account", href: routes.deleteAccount },
-  ],
-} as const;
+export const footerNav = [
+  { label: "How to play", href: routes.howToPlay },
+  { label: "About", href: routes.about },
+  { label: "Contact", href: routes.contact },
+  { label: "Community Guidelines", href: routes.communityGuidelines },
+  { label: "Privacy", href: routes.privacy },
+  { label: "Terms", href: routes.terms },
+  { label: "Delete Account", href: routes.deleteAccount },
+] as const;
 
 /** Pages listed in the sitemap. */
-export const sitemapPaths = ["/", "/about", "/privacy", "/terms", "/delete-account", "/contact"] as const;
+export const sitemapPaths = ["/", "/how-to-play", "/about", "/contact", "/community-guidelines", "/privacy", "/terms", "/delete-account"] as const;

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0f0d" media="(prefers-color-scheme: dark)" />
+    <title>Join my game · Clash of Capitals</title>
+    <meta name="description" content="You're invited to a game of Clash of Capitals. Open the app to join with the game code." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clash of Capitals" />
+    <meta property="og:title" content="Join my game of Clash of Capitals" />
+    <meta property="og:description" content="Tap to join. Roll, buy Indian cities, trade, and finish richer than your friends." />
+    <meta property="og:image" content="https://clashofcapitals.vercel.app/opengraph-image" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --soft: #f5f7f6;
+        --ink: #0b1411;
+        --muted: #56625d;
+        --line: #e4e8e6;
+        --accent: #087a52;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3f4ec;
+        --accent-text: #066443;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0f0d;
+          --soft: #131b18;
+          --ink: #edf3f0;
+          --muted: #9fada7;
+          --line: #22302b;
+          --accent: #3ddc97;
+          --accent-ink: #03150d;
+          --accent-soft: #11291f;
+          --accent-text: #5ee3a8;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        background: radial-gradient(70% 50% at 50% 0%, var(--accent-soft), transparent 70%), var(--bg);
+        color: var(--ink);
+        font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      main { width: 100%; max-width: 400px; text-align: center; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -0.02em; }
+      .logo img { width: 36px; height: 36px; border-radius: 10px; }
+      h1 { margin: 28px 0 8px; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; }
+      p { margin: 0; color: var(--muted); }
+      .code {
+        margin: 24px auto 0;
+        padding: 18px 12px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--soft);
+      }
+      .code small { display: block; font-size: 13px; color: var(--muted); }
+      .code strong { display: block; margin-top: 4px; font-size: 40px; letter-spacing: 0.18em; font-variant-numeric: tabular-nums; }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; min-height: 56px; margin-top: 14px; padding: 0 20px;
+        border: 0; border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+      }
+      .primary { background: var(--accent); color: var(--accent-ink); }
+      .secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+      .disabled { background: var(--soft); color: var(--muted); border: 1px dashed var(--line); cursor: not-allowed; }
+      .btn:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; }
+      .steps { margin: 28px 0 0; padding: 0; list-style: none; text-align: left; font-size: 15px; color: var(--muted); }
+      .steps li { display: flex; gap: 10px; margin-top: 8px; }
+      .steps b { color: var(--ink); }
+      .num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+      footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+      footer a { color: inherit; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="logo" href="/"><img src="/favicon.png" alt="" width="36" height="36" />Clash of Capitals</a>
+
+      <div id="invite">
+        <h1>You’re invited to a game</h1>
+        <p>Open Clash of Capitals to take your seat.</p>
+        <div class="code">
+          <small>Game code</small>
+          <strong id="code">——————</strong>
+        </div>
+        <a id="open" class="btn primary" href="#">Open in the app</a>
+        <button id="copy" class="btn secondary" type="button">Copy code</button>
+      </div>
+
+      <div id="nocode" hidden>
+        <h1>Join a game</h1>
+        <p>This invite link is missing its 6-digit game code. Ask your friend to share it again, or open the app and type the code in Join game.</p>
+      </div>
+
+      <ol class="steps">
+        <li><span class="num">1</span><span><b>Get the app</b> if you don’t have it yet. It’s free.</span></li>
+        <li><span class="num">2</span><span>Tap <b>Join game</b> and enter the code, or open this link again.</span></li>
+      </ol>
+      <a id="store" class="btn secondary" href="#">Get it on Google Play</a>
+
+      <footer>Play money only. No real-money betting. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+    </main>
+
+    <script>
+      (function () {
+        // The official Google Play listing (the same link as lib/site.ts).
+        var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.clashofcapitals.app";
+        var PACKAGE = "com.clashofcapitals.app";
+        var SCHEME = "clashofcapitals";
+
+        // /join/123456 (rewritten here), or /join.html?code=123456
+        var fromPath = (location.pathname.match(/\/join\/(\d{6})\/?$/) || [])[1];
+        var fromQuery = new URLSearchParams(location.search).get("code");
+        var code = fromPath || (fromQuery && /^\d{6}$/.test(fromQuery) ? fromQuery : null);
+
+        document.getElementById("store").href = PLAY_STORE_URL;
+
+        if (!code) {
+          document.getElementById("invite").hidden = true;
+          document.getElementById("nocode").hidden = false;
+          return;
+        }
+
+        document.getElementById("code").textContent = code;
+        document.title = "Join game " + code + " · Clash of Capitals";
+
+        var deepLink = SCHEME + "://join-game?code=" + code;
+        var isAndroid = /android/i.test(navigator.userAgent);
+        // On Android an intent: link opens the app, or falls back to the store listing if it is not installed.
+        var openHref = isAndroid
+          ? "intent://join-game?code=" + code + "#Intent;scheme=" + SCHEME + ";package=" + PACKAGE + ";S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE_URL) + ";end"
+          : deepLink;
+        document.getElementById("open").href = openHref;
+
+        var copy = document.getElementById("copy");
+        copy.addEventListener("click", function () {
+          var done = function () {
+            copy.textContent = "Copied!";
+            setTimeout(function () { copy.textContent = "Copy code"; }, 1800);
+          };
+          if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+        });
+      })();
+    </script>
+  </body>
+</html>
